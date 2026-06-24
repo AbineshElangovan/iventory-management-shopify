@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import "@shopify/polaris/build/esm/styles.css";
 import "./globals.css";
+import Providers from "./provider";
 
 export const metadata: Metadata = {
-  title: "Inventory Management Shopify",
-  description: "Shopify Inventory Management App",
+  title: "Shopify Inventory Management",
+  description: "Inventory Management Application",
 };
 
 export default function RootLayout({
@@ -13,7 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
